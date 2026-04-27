@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+:root {
+  --font-arabic: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ios-bg: #F2F2F7;
+  --ios-card: #FFFFFF;
+  --rose: #FF2D6B;
+  --rose-light: #FF6B9D;
+}
+
+@theme inline {
+  --font-sans: var(--font-arabic);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  min-height: 100vh;
+  margin: 0; padding: 0;
+  -webkit-font-smoothing: antialiased;
+  background: var(--ios-bg);
+  color: #1C1C1E;
+  overscroll-behavior-y: none;
+}
+
+a, button { -webkit-tap-highlight-color: transparent; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 0px; }
+
+/* ── Image loading ── */
+/* Removed custom img opacity to fix image disappearing bug. Next.js Image handles its own loading state. */
+
+/* ── iOS-like Card ── */
+.ios-card {
+  background: var(--ios-card);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 8px 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* ── Shimmer text ── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg, #FF2D6B 0%, #FF6B9D 30%, #D4A853 50%, #FF6B9D 70%, #FF2D6B 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ── Pulse glow ── */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 4px 15px rgba(255, 45, 107, 0.3); }
+  50%       { box-shadow: 0 8px 25px rgba(255, 45, 107, 0.5); }
+}
+.btn-glow { animation: pulse-glow 2.5s ease-in-out infinite; }
+
+/* ── Accessibility ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+:focus-visible { outline: 2px solid #FF2D6B; outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: none; }
